@@ -22,7 +22,7 @@ services:
     depends_on:
       - proxy
     deploy:
-      replicas: 1
+      replicas: 2
 
   subscriber:
     build:
@@ -34,4 +34,4 @@ services:
     depends_on:
       - proxy
     deploy:
-      replicas: 1
+      replicas: 2

@@ -19,4 +19,4 @@ services:
     volumes:
       - ./subscriber.py:/app/main.py
     deploy:
-      replicas: 1
+      replicas: 3
