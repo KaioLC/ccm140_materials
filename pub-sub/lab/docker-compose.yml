@@ -1,0 +1,74 @@
+services:
+
+  proxy_lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cc7261:pyzmq
+    container_name: proxy_lab
+    volumes:
+      - ./proxy.py:/app/main.py
+    ports:
+      - 5555:5555
+      - 5556:5556
+
+  time_publisher:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cc7261:pyzmq
+    volumes:
+      - ./time_publisher.py:/app/main.py
+    depends_on:
+      - proxy_lab
+    deploy:
+      replicas: 1
+
+  rng_publisher:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cc7261:pyzmq
+    volumes:
+      - ./rng_publisher.py:/app/main.py
+    depends_on:
+      - proxy_lab
+    deploy:
+      replicas: 1
+
+  time_subscriber:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cc7261:pyzmq
+    volumes:
+      - ./time_subscriber.py:/app/main.py
+    depends_on:
+      - proxy_lab
+    deploy:
+      replicas: 2
+
+  rng_subscriber:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cc7261:pyzmq
+    volumes:
+      - ./rng_subscriber.py:/app/main.py
+    depends_on:
+      - proxy_lab
+    deploy:
+      replicas: 2
+
+
+  generic_subscriber:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cc7261:pyzmq
+    volumes:
+      - ./generic_subscriber.py:/app/main.py
+    depends_on:
+      - proxy_lab
+    deploy:
+      replicas: 2
